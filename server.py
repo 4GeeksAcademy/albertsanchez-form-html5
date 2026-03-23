@@ -1,7 +1,6 @@
 try:
     # try to import flask, or return error if has not been installed
-    from flask import Flask
-    from flask import send_from_directory
+    from flask import Flask, send_from_directory
 except ImportError:
     print("You don't have Flask installed, run `$ pip3 install flask` and try again")
     exit(1)
@@ -17,7 +16,7 @@ app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0 #disable cache
 def serve_dir_directory_index():
     if os.path.exists("app.py"):
         # if app.py exists we use the render function
-        out = subprocess.Popen(['python3','app.py'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        out = subprocess.Popen(['python','app.py'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         stdout,stderr = out.communicate()
         return stdout if out.returncode == 0 else f"<pre style='color: red;'>{stdout.decode('utf-8')}</pre>"
     if os.path.exists("index.html"):
